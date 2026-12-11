@@ -41,9 +41,14 @@ export function pageTitle(title?: string): string {
   return `${title} · ${SITE.name}`;
 }
 
+/** Canonical URLs match deployed paths (trailing slash on GitHub Pages). */
 export function canonicalUrl(path = "/"): string {
   const normalized = path.startsWith("/") ? path : `/${path}`;
-  return new URL(normalized, SITE.url).toString();
+  const pathname =
+    normalized === "/" || normalized === ""
+      ? "/"
+      : `${normalized.replace(/\/+$/, "")}/`;
+  return new URL(pathname, SITE.url).toString();
 }
 
 export function absoluteImage(path = "/images/aj-logo.png"): string {

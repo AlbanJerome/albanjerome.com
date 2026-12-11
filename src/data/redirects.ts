@@ -36,6 +36,11 @@ const batchSlugNormalization: RedirectMap = {
   // Version "1.0" in filename slugified differently (dot removed)
   "/writing/thinking-tools-or-thinking-machine-1.0":
     "/writing/thinking-tools-or-thinking-machine-10",
+  // Removed duplicate essay files — single canonical slug each
+  "/writing/problem-optimizing-capital-before-you-understand-its-role-jerome-l73wc":
+    "/writing/the-problem-with-optimizing-capital",
+  "/writing/thinking-tools-machine-10":
+    "/writing/thinking-tools-or-thinking-machine-10",
   // Example: renamed essay after updating the filename
   // "/writing/old-slug-with-spaces": "/writing/new-clean-slug",
 };
@@ -103,7 +108,7 @@ const batchArchive2024: RedirectMap = {
 // === Batch 4: Archive 2023 and earlier (LinkedIn slug suffixes) ===
 const batchArchiveEarlier: RedirectMap = {
   "/writing/thinking-tools-machine-10-alban-jerome-0krkc":
-    "/writing/thinking-tools-machine-10",
+    "/writing/thinking-tools-or-thinking-machine-10",
   "/writing/fuelling-fire-alban-jerome": "/writing/fuelling-fire",
   "/writing/ideate-innovate-generate-alban-jerome":
     "/writing/ideate-innovate-generate",

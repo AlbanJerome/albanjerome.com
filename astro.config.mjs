@@ -6,6 +6,7 @@ import { redirects } from "./src/data/redirects.ts";
 
 export default defineConfig({
   site: "https://albanjerome.com",
+  trailingSlash: "always",
   integrations: [sitemap()],
   redirects: {
     ...redirects,
