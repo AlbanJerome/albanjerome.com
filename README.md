@@ -43,6 +43,17 @@ status: current
 ---
 ```
 
+## Dependencies (Dependabot)
+
+[Dependabot](https://docs.github.com/en/code-security/dependabot) opens PRs monthly for npm and GitHub Actions (see `.github/dependabot.yml`).
+
+**Workflow:** merge Dependabot PRs on GitHub when CI is green — do **not** close them and re-apply the same bumps on `main` by hand. That keeps merge history and makes it obvious what shipped.
+
+- Wait for **Security audit** and the PR checks to pass, then **merge** (squash or merge commit is fine).
+- If you already landed the same versions on `main`, close the PR only with a note pointing at the commit that superseded it — not as a substitute for merging next time.
+- **TypeScript major** updates are ignored in Dependabot config; stay on TypeScript 5.x unless Astro documents support for 7.x.
+- After merging npm PRs, `main` deploys automatically via GitHub Pages.
+
 ## Deployment
 
 GitHub Pages deployment is configured via `.github/workflows/deploy.yml`.
