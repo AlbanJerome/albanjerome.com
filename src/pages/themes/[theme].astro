@@ -10,7 +10,7 @@ import {
 export async function getStaticPaths() {
   const themes = await getAllThemes();
   return themes.map((theme) => ({
-    params: { theme: theme.name },
+    params: { theme: themeToSlug(theme.name) },
     props: { themeName: theme.name },
   }));
 }

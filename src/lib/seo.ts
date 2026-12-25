@@ -24,6 +24,10 @@ export type SeoProps = {
   modifiedTime?: string;
   /** When true, emit WebSite JSON-LD (homepage only). */
   includeWebsiteSchema?: boolean;
+  /** When true, emit robots noindex (404 and similar). */
+  noindex?: boolean;
+  /** When false, omit the canonical link (e.g. GitHub Pages 404.html). */
+  includeCanonical?: boolean;
 };
 
 /** Truncate text for meta description tags without breaking mid-word. */

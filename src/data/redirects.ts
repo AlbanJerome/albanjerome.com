@@ -115,7 +115,17 @@ const batchArchiveEarlier: RedirectMap = {
   "/writing/stone-soup-alban-jerome": "/writing/stone-soup",
 };
 
-// === Batch 5: Future additions ===
+// === Batch 5: Theme URL normalization (title-case / encoded → kebab-case) ===
+const batchThemeSlugs: RedirectMap = {
+  "/themes/Capital": "/themes/capital",
+  "/themes/Cross-border": "/themes/cross-border",
+  "/themes/Education": "/themes/education",
+  "/themes/Entrepreneurship": "/themes/entrepreneurship",
+  "/themes/Governance": "/themes/governance",
+  "/themes/Science%20%26%20Technology": "/themes/science-and-technology",
+};
+
+// === Batch 6: Future additions ===
 // Add new batches below as you discover more legacy URLs.
 // const batch2027: RedirectMap = {
 //   "/writing/renamed-essay-old-slug": "/writing/renamed-essay-new-slug",
@@ -127,5 +137,6 @@ export const redirects: RedirectMap = {
   ...batchArchive2025,
   ...batchArchive2024,
   ...batchArchiveEarlier,
+  ...batchThemeSlugs,
   // ...batch2027,
 };

@@ -261,10 +261,12 @@ function excerptFromBody(body: string, max = META_DESCRIPTION_MAX): string {
   return truncateMetaDescription(cleaned, max);
 }
 
+/** URL-safe, lowercase theme segments for clean canonicals and sitemaps. */
 export function themeToSlug(theme: string): string {
-  return encodeURIComponent(theme);
-}
-
-export function slugToTheme(slug: string): string {
-  return decodeURIComponent(slug);
+  return theme
+    .trim()
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
 }
