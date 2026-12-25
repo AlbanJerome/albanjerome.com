@@ -6,6 +6,7 @@ import {
   getWritingByTheme,
   themeToSlug,
 } from "../../lib/posts";
+import { breadcrumbSchema, collectionPageSchema } from "../../lib/schema";
 
 export async function getStaticPaths() {
   const themes = await getAllThemes();
@@ -17,12 +18,14 @@ export async function getStaticPaths() {
 
 const { themeName } = Astro.props;
 const posts = await getWritingByTheme(themeName);
+const themePath = `/themes/${themeToSlug(themeName)}`;
+const themeDescription = `Essays on ${themeName} — writing by Alban Jerome.`;
 ---
 
 <BaseLayout
   title={themeName}
-  description={`Essays on ${themeName} — writing by Alban Jerome.`}
-  path={`/themes/${themeToSlug(themeName)}`}
+  description={themeDescription}
+  path={themePath}
 >
   <p class="text-sm text-muted-foreground mb-4">
     <a href="/themes" class="hover:text-foreground transition-colors">← All themes</a>
@@ -33,4 +36,26 @@ const posts = await getWritingByTheme(themeName);
   </p>
 
   {posts.length > 0 ? <PostList posts={posts} /> : <p class="text-sm text-muted-foreground">No essays found.</p>}
+  <script
+    is:inline
+    type="application/ld+json"
+    set:html={JSON.stringify(
+      collectionPageSchema({
+        name: themeName,
+        description: themeDescription,
+        path: themePath,
+      }),
+    )}
+  />
+  <script
+    is:inline
+    type="application/ld+json"
+    set:html={JSON.stringify(
+      breadcrumbSchema([
+        { name: "Home", path: "/" },
+        { name: "Topics", path: "/themes" },
+        { name: themeName, path: themePath },
+      ]),
+    )}
+  />
 </BaseLayout>

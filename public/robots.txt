@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+# RSS: https://albanjerome.com/rss.xml
 Sitemap: https://albanjerome.com/sitemap.xml

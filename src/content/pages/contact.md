@@ -1,6 +1,6 @@
 ---
 title: "Contact"
-description: "Get in touch with Alban Jerome."
+description: "Reach Alban Jerome via LinkedIn or Substack for conversations on capital, governance, and cross-border work with founders and investors."
 intro: |
   Most conversations I have begin elsewhere and eventually find their way here.
 

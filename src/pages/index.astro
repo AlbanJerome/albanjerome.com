@@ -57,7 +57,7 @@ const themes = await getAllThemes();
           <div class="flex flex-wrap gap-2.5">
             {themes.slice(0, 6).map((theme) => (
               <a
-                href={`/themes/${themeToSlug(theme.name)}`}
+                href={`/themes/${themeToSlug(theme.name)}/`}
                 class="px-3.5 py-1.5 text-[13px] border border-border rounded-full text-muted-foreground hover:text-foreground hover:border-accent/35 hover:bg-muted/40 transition-colors duration-150"
               >
                 {theme.name}

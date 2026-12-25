@@ -19,7 +19,7 @@ const { posts, showExcerpt = false } = Astro.props;
 
       return (
         <article class="post-row group">
-          <a href={`/writing/${slug}`} class="block">
+          <a href={`/writing/${slug}/`} class="block">
             <h3 class="post-row-title pr-6 group-hover:text-accent">
               {post.data.title}
             </h3>
@@ -28,7 +28,7 @@ const { posts, showExcerpt = false } = Astro.props;
             {date && <time datetime={post.data.date.toISOString()}>{date}</time>}
             {primaryTheme && (
               <a
-                href={`/themes/${themeToSlug(primaryTheme)}`}
+                href={`/themes/${themeToSlug(primaryTheme)}/`}
                 class="text-accent hover:underline underline-offset-2"
               >
                 {primaryTheme}

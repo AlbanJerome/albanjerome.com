@@ -8,8 +8,16 @@ export const SITE = {
   subtagline:
     "Scaling Startups | Fundraising | Governance | Venture Strategy",
   locale: "en_US",
+  lang: "en",
   twitter: "@albanjerome",
+  themeColor: "#faf9f7",
 } as const;
+
+/** Default social preview image (portrait; also used in Person schema). */
+export const DEFAULT_OG_IMAGE = "/images/alban-jerome.png";
+export const DEFAULT_OG_IMAGE_ALT = "Alban Jerome";
+export const DEFAULT_OG_IMAGE_WIDTH = 512;
+export const DEFAULT_OG_IMAGE_HEIGHT = 512;
 
 export const META_DESCRIPTION_MAX = 160;
 export const LIST_EXCERPT_MAX = 240;
@@ -28,6 +36,10 @@ export type SeoProps = {
   noindex?: boolean;
   /** When false, omit the canonical link (e.g. GitHub Pages 404.html). */
   includeCanonical?: boolean;
+  /** Alt text for the Open Graph / Twitter image. */
+  ogImageAlt?: string;
+  /** Override Open Graph `og:url` (defaults to canonical; homepage used when `noindex`). */
+  ogUrl?: string;
 };
 
 /** Truncate text for meta description tags without breaking mid-word. */
@@ -55,6 +67,6 @@ export function canonicalUrl(path = "/"): string {
   return new URL(pathname, SITE.url).toString();
 }
 
-export function absoluteImage(path = "/images/aj-logo.png"): string {
+export function absoluteImage(path = DEFAULT_OG_IMAGE): string {
   return new URL(path, SITE.url).toString();
 }

@@ -3,7 +3,8 @@ import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import Seo from "../components/Seo.astro";
-import type { SeoProps } from "../lib/seo";
+import { SITE, type SeoProps } from "../lib/seo";
+import { SAME_AS } from "../lib/schema";
 
 interface Props extends SeoProps {
   narrow?: boolean;
@@ -20,6 +21,7 @@ const mainClass = narrow
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content={SITE.themeColor} />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
@@ -31,6 +33,11 @@ const mainClass = narrow
       title="Alban Jerome"
       href="/rss.xml"
     />
+  {
+    SAME_AS.map((href) => (
+      <link rel="me" href={href} />
+    ))
+  }
     <Seo {...seo} />
   </head>
   <body class="min-h-screen flex flex-col">

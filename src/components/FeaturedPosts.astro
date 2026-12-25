@@ -42,7 +42,7 @@ const heading = isCurated ? "Featured" : "Recent Writing";
     hero ? (
       <div>
         <article class="mb-10 rounded-xl border border-border bg-card px-6 py-7 md:px-8 md:py-9 shadow-[0_1px_2px_rgba(0,0,0,0.04)] dark:shadow-none border-l-[3px] border-l-accent/60">
-          <a href={`/writing/${toSlug(hero.id)}`} class="group block">
+          <a href={`/writing/${toSlug(hero.id)}/`} class="group block">
             <h3 class="font-serif text-[1.375rem] md:text-2xl font-bold tracking-tight leading-[1.25] mb-3 group-hover:text-accent transition-colors duration-150">
               {hero.data.title}
             </h3>
@@ -55,7 +55,7 @@ const heading = isCurated ? "Featured" : "Recent Writing";
             )}
             {hero.data.themes[0] && (
               <a
-                href={`/themes/${themeToSlug(hero.data.themes[0])}`}
+                href={`/themes/${themeToSlug(hero.data.themes[0])}/`}
                 class="text-accent hover:underline underline-offset-2"
               >
                 {hero.data.themes[0]}
@@ -72,7 +72,7 @@ const heading = isCurated ? "Featured" : "Recent Writing";
           <div class="space-y-0">
             {secondary.map((post) => (
               <article class="post-row group">
-                <a href={`/writing/${toSlug(post.id)}`} class="flex items-baseline justify-between gap-6">
+                <a href={`/writing/${toSlug(post.id)}/`} class="flex items-baseline justify-between gap-6">
                   <h3 class="post-row-title flex-1 group-hover:text-accent">
                     {post.data.title}
                   </h3>

@@ -1,16 +1,19 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getAllThemes, themeToSlug } from "../../lib/posts";
+import { collectionPageSchema } from "../../lib/schema";
 
 const themes = await getAllThemes();
+const topicsDescription =
+  "Browse essays by theme — capital, governance, cross-border networks, and more.";
 ---
 
 <BaseLayout
-  title="Topic"
-  description="Browse essays by theme — capital, governance, cross-border networks, and more."
+  title="Topics"
+  description={topicsDescription}
   path="/themes"
 >
-  <h1 class="font-serif text-3xl font-bold tracking-tight mb-2">Topic</h1>
+  <h1 class="font-serif text-3xl font-bold tracking-tight mb-2">Topics</h1>
   <p class="text-sm text-muted-foreground mb-10">
     Essays organized by recurring themes and ideas.
   </p>
@@ -32,4 +35,15 @@ const themes = await getAllThemes();
       ))
     }
   </div>
+  <script
+    is:inline
+    type="application/ld+json"
+    set:html={JSON.stringify(
+      collectionPageSchema({
+        name: "Topics",
+        description: topicsDescription,
+        path: "/themes",
+      }),
+    )}
+  />
 </BaseLayout>

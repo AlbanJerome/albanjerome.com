@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PostList from "../../components/PostList.astro";
 import { getArchiveYears, getWritingByYear } from "../../lib/posts";
+import { breadcrumbSchema, collectionPageSchema } from "../../lib/schema";
 
 export async function getStaticPaths() {
   const years = await getArchiveYears();
@@ -13,12 +14,14 @@ export async function getStaticPaths() {
 
 const { year } = Astro.props;
 const posts = await getWritingByYear(year);
+const archivePath = `/archive/${year}`;
+const archiveDescription = `Archived essays from ${year}.`;
 ---
 
 <BaseLayout
   title={`Archive ${year}`}
-  description={`Archived essays from ${year}.`}
-  path={`/archive/${year}`}
+  description={archiveDescription}
+  path={archivePath}
 >
   <p class="text-sm text-muted-foreground mb-4">
     <a href="/archive" class="hover:text-foreground transition-colors">← Archive</a>
@@ -29,4 +32,26 @@ const posts = await getWritingByYear(year);
   </p>
 
   {posts.length > 0 ? <PostList posts={posts} /> : <p class="text-sm text-muted-foreground">No essays found.</p>}
+  <script
+    is:inline
+    type="application/ld+json"
+    set:html={JSON.stringify(
+      collectionPageSchema({
+        name: `Archive ${year}`,
+        description: archiveDescription,
+        path: archivePath,
+      }),
+    )}
+  />
+  <script
+    is:inline
+    type="application/ld+json"
+    set:html={JSON.stringify(
+      breadcrumbSchema([
+        { name: "Home", path: "/" },
+        { name: "Archive", path: "/archive" },
+        { name: String(year), path: archivePath },
+      ]),
+    )}
+  />
 </BaseLayout>

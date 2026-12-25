@@ -1,6 +1,6 @@
 ---
 title: Now
-description: Current focus areas
+description: "What Alban Jerome is focused on now — governance for cross-border vehicles, capital allocation writing, and institutional design for trade networks."
 ---
 
 ## Current Focus
