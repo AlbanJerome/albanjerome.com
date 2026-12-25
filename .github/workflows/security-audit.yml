@@ -22,5 +22,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Fail on critical production dependency advisories
+      - name: Report advisories (moderate+ for visibility)
+        run: npm audit --omit=dev || true
+      - name: Fail on critical production dependency advisories only
         run: npm audit --omit=dev --audit-level=critical

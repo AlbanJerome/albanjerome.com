@@ -24,7 +24,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run check
+      # astro check omitted until @astrojs/check supports Astro 7 (astro2tsx crash).
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
