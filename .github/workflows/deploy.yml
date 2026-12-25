@@ -24,6 +24,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Audit production dependencies (fail on critical only)
+        run: npm audit --omit=dev --audit-level=critical
       - run: npm run check
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
